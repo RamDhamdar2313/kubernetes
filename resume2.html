@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jane Doe - Web Developer Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to match the resume's color scheme and font */
+        :root {
+            --navy: #001f3f; /* Dark Navy Blue */
+            --cream: #fbf9f4; /* Light Cream/Beige */
+            --accent: #e6e6e6; /* Light Gray/Off-White for dividers */
+            --text-dark: #333333;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background-color: var(--accent);
+        }
+
+        .resume-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            color: var(--navy);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Skill Bar Styling */
+        .skill-bar-container {
+            background-color: var(--accent);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            background-color: var(--navy);
+            height: 6px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="resume-container bg-white flex flex-col lg:flex-row">
+
+        <div class="lg:w-1/3 bg-[var(--navy)] text-[var(--cream)] p-8 lg:p-10 flex flex-col items-center">
+            
+            <div class="w-36 h-36 rounded-full overflow-hidden border-4 border-white mb-6">
+                <img src="https://via.placeholder.com/150/f4f4f4/000000?text=JD" alt="Jane Doe" class="w-full h-full object-cover">
+            </div>
+
+            <h1 class="text-4xl font-light tracking-wide uppercase">JANE DOE</h1>
+            <h2 class="text-xl font-thin mb-8 tracking-wider">FULL STACK DEVELOPER</h2>
+
+            <div class="w-full text-center mb-6">
+                <p class="text-sm my-1">
+                    <span class="font-bold">Phone:</span> +1 (555) 123-4567
+                </p>
+                <p class="text-sm my-1">
+                    <span class="font-bold">Email:</span> janedoe@example.com
+                </p>
+                <p class="text-sm my-1">
+                    <span class="font-bold">LinkedIn:</span> linkedin.com/in/janedoe
+                </p>
+                <p class="text-sm my-1">
+                    <span class="font-bold">Location:</span> San Francisco, CA
+                </p>
+            </div>
+
+            <div class="w-full mt-4">
+                <h3 class="text-xl font-bold border-b border-[var(--cream)] pb-2 mb-4 uppercase tracking-wider">Skills</h3>
+                
+                <div class="mb-4">
+                    <p class="font-semibold mb-1">JavaScript/React</p>
+                    <div class="skill-bar-container bg-white/20">
+                        <div class="skill-bar bg-[var(--cream)] w-[90%]"></div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="font-semibold mb-1">Node.js/Express</p>
+                    <div class="skill-bar-container bg-white/20">
+                        <div class="skill-bar bg-[var(--cream)] w-[85%]"></div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="font-semibold mb-1">AWS/Cloud Computing</p>
+                    <div class="skill-bar-container bg-white/20">
+                        <div class="skill-bar bg-[var(--cream)] w-[75%]"></div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="font-semibold mb-1">Database Management (SQL/NoSQL)</p>
+                    <div class="skill-bar-container bg-white/20">
+                        <div class="skill-bar bg-[var(--cream)] w-[80%]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full mt-6">
+                <h3 class="text-xl font-bold border-b border-[var(--cream)] pb-2 mb-4 uppercase tracking-wider">Languages</h3>
+                <ul class="list-none text-sm space-y-2">
+                    <li><span class="font-bold">English:</span> Native</li>
+                    <li><span class="font-bold">Spanish:</span> Professional Working Proficiency</li>
+                    <li><span class="font-bold">French:</span> Conversational</li>
+                </ul>
+            </div>
+            
+        </div>
+
+        <div class="lg:w-2/3 bg-[var(--cream)] text-[var(--text-dark)] p-8 lg:p-10">
+
+            <section class="mb-8">
+                <h3 class="text-2xl font-bold text-[var(--navy)] mb-4">Professional Profile</h3>
+                <p class="text-justify leading-relaxed">
+                    Highly motivated and results-driven Full Stack Developer with 5+ years of experience designing, developing, and deploying scalable web applications. Proficient in the MERN stack (MongoDB, Express, React, Node.js) and adept at cloud services (AWS). Seeking a challenging role where technical expertise and collaborative spirit can drive innovation and business growth.
+                </p>
+            </section>
+            
+            <hr class="border-[var(--accent)] mb-8">
+
+            <section class="mb-8">
+                <h3 class="section-header">JOB EXPERIENCE</h3>
+
+                <div class="mb-6">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg text-[var(--navy)]">Senior Web Developer</h4>
+                        <span class="text-sm font-semibold text-gray-600">2022 - Present</span>
+                    </div>
+                    <p class="text-md italic mb-2">Tech Solutions Inc. | San Francisco, CA</p>
+                    <ul class="list-disc list-outside ml-5 text-sm space-y-1">
+                        <li>Led a team of 4 developers in the full lifecycle of a mission-critical e-commerce platform using React and Node.js.</li>
+                        <li>Implemented CI/CD pipelines using AWS CodePipeline, reducing deployment time by 40%.</li>
+                        <li>Optimized database queries and backend logic, resulting in a 30% improvement in API response times.</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg text-[var(--navy)]">Junior Frontend Developer</h4>
+                        <span class="text-sm font-semibold text-gray-600">2019 - 2022</span>
+                    </div>
+                    <p class="text-md italic mb-2">Creative Minds Agency | Austin, TX</p>
+                    <ul class="list-disc list-outside ml-5 text-sm space-y-1">
+                        <li>Developed responsive user interfaces for 15+ client websites using HTML5, CSS3, and vanilla JavaScript.</li>
+                        <li>Collaborated with design and QA teams to ensure pixel-perfect and bug-free delivery.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <h3 class="section-header">EDUCATION & CERTIFICATIONS</h3>
+
+                <div class="mb-4">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg text-[var(--navy)]">M.S. in Computer Science</h4>
+                        <span class="text-sm font-semibold text-gray-600">2018 - 2019</span>
+                    </div>
+                    <p class="text-md italic">Stanford University | Stanford, CA</p>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-lg text-[var(--navy)]">B.S. in Software Engineering</h4>
+                        <span class="text-sm font-semibold text-gray-600">2014 - 2018</span>
+                    </div>
+                    <p class="text-md italic">University of Texas | Austin, TX</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="font-bold text-lg text-[var(--navy)]">AWS Certified Solutions Architect</h4>
+                    <p class="text-md italic">Amazon Web Services | March 2023</p>
+                </div>
+            </section>
+            
+            <section class="mb-8">
+                <h3 class="section-header">PORTFOLIO</h3>
+                <div class="flex items-center space-x-6">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://janedoe.dev" alt="Portfolio QR Code" class="w-24 h-24 border p-1">
+                    
+                    <ul class="list-disc list-outside ml-5 text-sm space-y-1">
+                        <li><a href="https://janedoe.dev/project-a" class="text-[var(--navy)] hover:underline font-semibold">Project Nebula (SaaS Platform)</a></li>
+                        <li><a href="https://janedoe.dev/project-b" class="text-[var(--navy)] hover:underline font-semibold">Gourmet Delights (E-commerce)</a></li>
+                        <li><a href="https://janedoe.dev" class="text-[var(--navy)] hover:underline font-semibold">JaneDoe.dev (Personal Website)</a></li>
+                    </ul>
+                </div>

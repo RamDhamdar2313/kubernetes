@@ -1,0 +1,17 @@
+Prerequisites:
+- the alb lb shoudl have been working fine and displaying health status of the backend services.
+
+
+Steps:
+- Create a new CloudFront distribution in your AWS console.
+- FOr the origin default chose alb load balancer that is created for your EKS cluster. You can find the DNS name of the ALB in the EC2 console under Load Balancers section.
+- now go to behaviour tab add a new behaviour and set the path pattern to /api/* and forward it to the ALB load balancer origin that you just created. This will ensure that all requests to /api/* will be forwarded to your backend services through the ALB load balancer.
+- After creating the CloudFront distribution, it may take some time for the distribution to be deployed and the status to become "Deployed". You can check the status of your distribution in the CloudFront console.
+- Once the distribution is deployed, you can access your backend services using the CloudFront distribution URL
+  - for auth-service:
+    - http://<cloudfront-domain>/api/auth/health
+  - for course-service:
+    - http://<cloudfront-domain>/api/course/health
+  - for enrollment-service:
+    - http://<cloudfront-domain>/api/enrollment/health
+- If you are able to access the health endpoints of each service successfully, it means that your backend services are deployed and accessible through the CloudFront distribution. You can now proceed to deploy your frontend application on CloudFront as well, so that both your frontend and backend are accessible through the same CloudFront distribution.

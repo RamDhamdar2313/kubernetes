@@ -1,0 +1,56 @@
+Prequisites:
+  - You have a remote instance with Docker installed and configured.
+  - You have access to the git repository containing the backend images.
+  - You have AWS CLI installed and configured to access your ECR repository.
+  - kubens and kubectx are recommended but not mandatory
+Steps:
+  - Clone the git repo to your remote instance.
+  - Login to your remote instance and navigate to the cloned repo.
+  - Attaching MongoDB to your backend services:
+    - Go to MongoDB Atlas and create a new cluster if you haven't already.
+    - Create a new database and collection for your application.
+    - In the cluster dashboard, click on "Connect" and choose "Connect your application" -- > Drivers --> Java  VErsion 5.1 or later..
+    - Copy the connection string provided and replace the username, password, and database name with your own values.
+    - Creating users for database:
+      - Go to the "Database and Network Access" section in the MongoDB Atlas dashboard.
+      - Click on "Add New Database User" and create a new user with read and write access to your database.
+      - Note down the username and password for this user, as you will need it to connect your backend services to the database.
+
+    - IP Access list modification:
+      - Go to the "Database and Network Access" section in the MongoDB Atlas dashboard.
+      - Click on "Add IP Address" and add the IP address 0.0.0.0 for development purposes. This will allow your backend services to connect to the database from any IP address.
+  - Now with modified copied string that you have gathered from MongoDB Atlas, you need to replace the connection string in the application.properties file of each service with the modified connection string.
+    - for auth-service:
+      - cd cdec/app/backend/auth-service/src/main/resources
+      - open application.yaml replace the line no.9 ${MONGODB_URI:<<your string here>/cb_auth} and save the file
+    - for course-service:
+      - cd cdec/app/backend/course-service/src/main/resources
+      - open application.yaml replace the line no.9 ${MONGODB_URI:<<your string here>/cb_course} and save the file
+    - for enrollment-service:
+      - cd cdec/app/backend/enrollment-service/src/main/resources
+      - open application.yaml replace the line no.9 ${MONGODB_URI:<<your string here>/cb_enrollment} and save the file
+  - Login to ecr in you aws console and create 3 new repositories 
+    - auth-service
+    - course-service
+    - enrollment-service
+  - now using ECR login command, login to your ECR repository from your remote instance.
+  - Build the docker images for each service using the Dockerfiles provided in the repo.
+    - for auth-service:
+      - cd cdec/app/backend/auth-service
+      - docker build -t auth-service:latest .
+    - for course-service:
+      - cd cdec/app/backend/course-service
+      - docker build -t course-service:latest .
+    - for enrollment-service:
+      - cd cdec/app/backend/enrollment-service
+      - docker build -t enrollment-service:latest .
+  - Verify that the images have been built successfully by running `docker images` command.
+  - Verification that the images are doing their task correctly can be done by running the containers temporarily
+    - for auth-service:
+      - docker run -d -p 8081:8081 --name test-auth auth-service:latest && sleep 3 && curl -f http://localhost:8081/api/auth/health && docker rm -f test-auth
+    - for course-service:
+      - docker run -d -p 8082:8082 --name test-course course-service:latest && sleep 3 && curl -f http://localhost:8082/api/course/health && docker rm -f test-course
+    - for enrollment-service:
+      - docker run -d -p 8083:8083 --name test-enrollment enrollment-service:latest && sleep 3 && curl -f http://localhost:8083/api/enrollment/health && docker rm -f test-enrollment
+  - Tag the images with the ECR repository URI. given in the AWS console for each repository. when you click view push commands, you will find the URI and the tag command.
+  - Docker push the tagged images to your ECR repository using the `docker push` command. which will also be given in the AWS console when you click view push commands for each repository.

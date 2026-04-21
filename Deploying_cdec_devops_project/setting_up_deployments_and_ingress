@@ -1,0 +1,50 @@
+Prerequisites:
+  - the file of Setting_up_backend_images.yml should be completed and the backend images should be pushed to ECR repository.
+  - Ingress controller should be installed in you eksctl cluster. You can refer to the ../ingress_controller/EKS_Ingress.yml file for the steps to install ingress controller.
+Steps:
+  - Creating Namespace for cloudblitz:
+    - kubectl create namespace cloudblitz
+  - Updating the deployment.yaml fildes for backend:
+    - for auth-service:
+      - login to aws console --> ECR --> auth-service repository --> copy the image URI for auth-service
+      - vim cdec/app/backend/auth-service/k8s/deployment.yaml 
+      - change the image field in the deployment.yaml file to the copied image URI from ECR repository and save the file.
+      - kubectl apply -f ~/cdec/app/backend/auth-service/k8s/
+    - for course-service:
+      - login to aws console --> ECR --> course-service repository --> copy the image URI for course-service
+      - vim cdec/app/backend/course-service/k8s/deployment.yaml
+      - change the image field in the deployment.yaml file to the copied image URI from ECR repository and save the file. 
+      - kubectl apply -f ~/cdec/app/backend/course-service/k8s/
+    - for enrollment-service:
+      - login to aws console --> ECR --> enrollment-service repository --> copy the image URI for enrollment-service
+      - vim cdec/app/backend/enrollment-service/k8s/deployment.yaml
+      - change the image field in the deployment.yaml file to the copied image URI from ECR repository and save the file.
+      - kubectl apply -f ~/cdec/app/backend/enrollment-service/k8s/
+
+  - Verify that the services and deployments are running or not:
+    - kubectl get deployments -n cloudblitz
+    - kubectl get services -n cloudblitz
+    - Note the ClusterIP of each service
+    - kubectl run -it --rm --namespace cloudblitz --image=busybox:latest busybox -- sh
+    - Inside the busybox container, you can use the `wget` command to test the connectivity to each service using the ClusterIP and the respective port.
+      - for auth-service:
+        - wget -qO- http://<auth-service-cluster-ip>:8081/api/auth/health
+      - for course-service:
+        - wget -qO- http://<course-service-cluster-ip>:8082/api/course/health
+      - for enrollment-service:
+        - wget -qO- http://<enrollment-service-cluster-ip>:8083/api/enrollment/health
+  - Now you need to apply the ingress.yaml file to create the ingress resource for your backend services.
+    - kubectl apply -f ~/cdec/app/backend/k8s/ingress.yaml
+  - After applying the ingress resource, you can verify that the ingress is created successfully by running the following command:
+    - kubectl get ingress -n cloudblitz
+  - Note down the EXTERNAL-IP of the ingress resource. It may take a few minutes for the EXTERNAL-IP to be assigned.
+  - Once the EXTERNAL-IP is assigned, you can access your backend services using the following URLs:
+    - for auth-service:
+      - http://<EXTERNAL-IP>/api/auth/health
+    - for course-service:
+      - http://<EXTERNAL-IP>/api/course/health
+    - for enrollment-service:
+      - http://<EXTERNAL-IP>/api/enrollment/health
+  - If you are able to access the health endpoints of each service successfully, it means that your backend services are deployed and accessible through the ingress resource in your EKS cluster.
+  
+

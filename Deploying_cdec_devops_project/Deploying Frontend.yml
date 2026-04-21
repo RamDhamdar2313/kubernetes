@@ -1,0 +1,31 @@
+Prerequistes:
+- ALL other files are setup and working
+- the s3 bucket should be empty
+- the cloudfront distribution  backend should be deployed and working
+- aws s3 sync command should be installed and configured in your local machine to access the s3 bucket. you can refer to the ../s3_bucket/Setting_up_s3_bucket.yml file for the steps to setup s3 bucket and configure aws cli.
+
+Steps:
+  - Go to cdec/app/frontend directory
+  - Edit the .env file 
+    If Deploying on Cloudfront i am proceeding with this:
+      - VITE_AUTH_API=https://<cloudfront-domain>/api/auth
+      - VITE_COURSE_API=https://<cloudfront-domain>/api/course
+      - VITE_ENROLLMENT_API=https://<cloudfront-domain>/api/enrollment
+
+    If Delpoying on your own domain:
+      - VITE_AUTH_API=https://<your-domain>/api/auth
+      - VITE_COURSE_API=https://<your-domain>/api/course
+      - VITE_ENROLLMENT_API=https://<your-domain>/api/enrollment
+
+    - Save the .env file after making the necessary changes.
+  - docker run -it --rm -v ./:/app  node-20-alpine sh 
+  - Inside the container, run the following commands:
+    - npm install
+    - npm run build
+  - After the build is successful, exit the container and run the following command in your local machine to sync the build files to your s3 bucket:
+    - aws s3 sync cdec/app/frontend/build/ s3://<your-s3-bucket-name> --delete
+  - After the sync is complete, go to your AWS console and navigate to the CloudFront distribution to invalidate the cache if necessary.
+    - Go to CloudFront --> Your distribution --> Invalidations --> Create Invalidation
+    - In the "Create Invalidation" page, enter "/*" in the "Object Paths" field to invalidate all cached files and click on "Invalidate" button.
+  - After the invalidation is complete, you can access your frontend application using the CloudFront distribution URL. You should see the frontend of your application up and running, and it should be able to communicate with the backend services deployed in your EKS cluster.
+
