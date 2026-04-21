@@ -66,7 +66,7 @@
 * Add:
 
 ```
-0.0.0.0
+0.0.0.0/0
 ```
 
 > ⚠️ This allows access from any IP (development use only)
