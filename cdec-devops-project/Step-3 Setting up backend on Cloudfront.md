@@ -33,7 +33,8 @@
 * In CloudFront distribution settings:
 
   * Select the **S3 bucket** created earlier as an origin
-
+  
+![](images/image2026-04-21-20-51-12.png)
 ---
 
 ### ⚙️ Backend Origin (ALB)
@@ -43,6 +44,9 @@
   * Select the **ALB load balancer origin** created earlier
   * This will handle backend service routing
 
+![](images/image2026-04-21-20-49-50.png)
+---
+![](images/image2026-04-21-20-48-12.png)
 ---
 
 ## ⚙️ 4. Configure Behavior
@@ -53,12 +57,14 @@
 ```text id="6rk6sl"
 /api/*
 ```
-
 * Forward this behavior to the **ALB load balancer origin**
 
 > ✅ Ensures `/api/*` requests go to backend via ALB
 > ✅ All other requests go to S3 (frontend)
 
+![](images/image2026-04-21-20-53-41.png)
+---
+![](images/image2026-04-21-20-52-23.png)
 ---
 
 ## ⏳ 5. Wait for Deployment
